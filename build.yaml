@@ -1,0 +1,24 @@
+targets:
+  $default:
+    builders:
+      # Freezed 설정
+      freezed:
+        enabled: true
+        options:
+          union_value: true
+      
+      # JSON Serializable 설정
+      json_serializable:
+        enabled: true
+        options:
+          explicit_to_json: true
+          include_if_null: false
+      
+      # Retrofit 설정
+      retrofit_generator:
+        enabled: true
+      
+      # Drift 설정
+      drift_dev:
+        enabled: true
+

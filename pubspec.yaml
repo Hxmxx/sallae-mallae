@@ -1,0 +1,66 @@
+name: sallae_mallae
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # 상태 관리
+  flutter_riverpod: ^2.6.1
+  provider: ^6.1.2
+  
+  # 불변 클래스 생성
+  freezed_annotation: ^2.4.4
+  
+  # HTTP 클라이언트
+  dio: ^5.7.0
+  retrofit: ^4.4.1
+  
+  # 로컬 데이터베이스
+  drift: ^2.18.0
+  sqlite3_flutter_libs: ^0.5.20
+  path_provider: ^2.1.4
+  path: ^1.9.0
+  shared_preferences: ^2.2.3
+  
+  # 코드 생성 관련
+  json_annotation: ^4.9.0
+  
+  # 유틸리티
+  logger: ^2.4.0
+  flutter_dotenv: ^5.1.0
+  intl: ^0.19.0
+  
+  # 알림 및 권한
+  flutter_local_notifications: ^18.0.1
+  permission_handler: ^11.3.1
+  
+  # Firebase
+  firebase_core: ^3.6.0
+  firebase_messaging: ^15.1.3
+  firebase_analytics: ^11.3.3
+  cloud_firestore: ^5.4.4
+  
+  # UI 라이브러리
+  table_calendar: ^3.1.2
+  fl_chart: ^0.69.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  
+  # 코드 생성 도구
+  build_runner: ^2.4.13
+  freezed: ^2.5.7
+  retrofit_generator: ^9.1.8
+  drift_dev: ^2.18.0
+  json_serializable: ^6.8.0
+
+flutter:
+  uses-material-design: true

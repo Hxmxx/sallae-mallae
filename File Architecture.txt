@@ -1,0 +1,290 @@
+salle_malle/                            # 프로젝트 루트
+│
+├── lib/
+│   ├── main.dart                       # 앱 진입점 + Firebase 초기화
+│   ├── app.dart                        # MaterialApp 위젯 (테마, 라우터 설정)
+│   │
+│   ├── core/                           # 핵심 공통 기능
+│   │   ├── constants/
+│   │   │   ├── app_colors.dart        # Color(0xFF0066FF) 등
+│   │   │   ├── app_text_styles.dart   # TextStyle 정의
+│   │   │   ├── app_sizes.dart         # padding, margin 상수
+│   │   │   └── route_paths.dart       # '/home', '/calendar' 등
+│   │   │
+│   │   ├── config/
+│   │   │   ├── env_config.dart        # .env 파일 읽기
+│   │   │   └── firebase_options.dart  # Firebase 자동 생성 파일
+│   │   │
+│   │   ├── utils/
+│   │   │   ├── logger.dart            # Logger 인스턴스
+│   │   │   ├── date_formatter.dart    # DateFormat 헬퍼
+│   │   │   ├── validators.dart        # 폼 검증 함수
+│   │   │   └── extensions.dart        # DateTime, String 확장
+│   │   │
+│   │   ├── errors/
+│   │   │   ├── exceptions.dart        # ServerException, CacheException
+│   │   │   └── failures.dart          # Failure 클래스
+│   │   │
+│   │   └── router/
+│   │       └── app_router.dart        # GoRouter 설정
+│   │
+│   ├── data/                           # 데이터 계층
+│   │   ├── models/                    # JSON <-> Dart 변환 모델
+│   │   │   ├── apartment/
+│   │   │   │   ├── apartment_model.dart
+│   │   │   │   ├── apartment_model.freezed.dart  # 자동 생성
+│   │   │   │   └── apartment_model.g.dart        # 자동 생성
+│   │   │   │
+│   │   │   ├── schedule/
+│   │   │   │   ├── schedule_model.dart
+│   │   │   │   ├── schedule_model.freezed.dart
+│   │   │   │   └── schedule_model.g.dart
+│   │   │   │
+│   │   │   └── subscription/
+│   │   │       ├── score_model.dart
+│   │   │       ├── score_model.freezed.dart
+│   │   │       └── score_model.g.dart
+│   │   │
+│   │   ├── datasources/               # 실제 데이터 가져오는 곳
+│   │   │   ├── local/
+│   │   │   │   ├── database/
+│   │   │   │   │   ├── app_database.dart     # Drift 메인 DB
+│   │   │   │   │   ├── app_database.g.dart   # 자동 생성
+│   │   │   │   │   └── tables/
+│   │   │   │   │       ├── schedules_table.dart
+│   │   │   │   │       ├── favorites_table.dart
+│   │   │   │   │       └── score_history_table.dart
+│   │   │   │   │
+│   │   │   │   └── shared_prefs_datasource.dart
+│   │   │   │
+│   │   │   ├── remote/
+│   │   │   │   ├── api/
+│   │   │   │   │   ├── public_data_api.dart       # Retrofit 인터페이스
+│   │   │   │   │   └── public_data_api.g.dart     # 자동 생성
+│   │   │   │   │
+│   │   │   │   └── firebase/
+│   │   │   │       ├── firestore_datasource.dart  # Firestore CRUD
+│   │   │   │       └── fcm_datasource.dart        # FCM 토큰 관리
+│   │   │   │
+│   │   │   └── mock/
+│   │   │       └── mock_data.dart                 # 개발용 더미 데이터
+│   │   │
+│   │   └── repositories/              # 데이터 소스 통합
+│   │       ├── apartment_repository.dart           # 인터페이스
+│   │       ├── apartment_repository_impl.dart      # 구현체
+│   │       ├── schedule_repository.dart
+│   │       ├── schedule_repository_impl.dart
+│   │       ├── subscription_repository.dart
+│   │       └── subscription_repository_impl.dart
+│   │
+│   ├── domain/                         # 비즈니스 로직 (순수 Dart)
+│   │   ├── entities/                  # 핵심 비즈니스 객체
+│   │   │   ├── apartment.dart
+│   │   │   ├── schedule.dart
+│   │   │   └── subscription_score.dart
+│   │   │
+│   │   └── usecases/                  # 단일 책임 비즈니스 로직
+│   │       ├── apartment/
+│   │       │   ├── get_apartments.dart
+│   │       │   ├── search_apartments.dart
+│   │       │   └── compare_apartments.dart
+│   │       │
+│   │       ├── schedule/
+│   │       │   ├── get_schedules.dart
+│   │       │   └── refresh_schedules.dart
+│   │       │
+│   │       └── subscription/
+│   │           ├── calculate_score.dart
+│   │           └── get_score_history.dart
+│   │
+│   ├── presentation/                   # UI 계층
+│   │   ├── common/                    # 재사용 위젯
+│   │   │   ├── widgets/
+│   │   │   │   ├── custom_app_bar.dart
+│   │   │   │   ├── primary_button.dart
+│   │   │   │   ├── custom_text_field.dart
+│   │   │   │   ├── loading_overlay.dart
+│   │   │   │   ├── error_view.dart
+│   │   │   │   └── empty_state.dart
+│   │   │   │
+│   │   │   └── dialogs/
+│   │   │       ├── confirm_dialog.dart
+│   │   │       └── alert_dialog.dart
+│   │   │
+│   │   ├── providers/                 # Riverpod 전역 Providers
+│   │   │   ├── apartment_provider.dart
+│   │   │   ├── schedule_provider.dart
+│   │   │   └── subscription_provider.dart
+│   │   │
+│   │   └── screens/                   # 화면별 구성
+│   │       │
+│   │       ├── splash/
+│   │       │   └── splash_screen.dart
+│   │       │
+│   │       ├── home/
+│   │       │   ├── home_screen.dart
+│   │       │   └── widgets/
+│   │       │       ├── home_header.dart
+│   │       │       ├── quick_score_card.dart
+│   │       │       └── upcoming_schedules_section.dart
+│   │       │
+│   │       ├── calendar/
+│   │       │   ├── calendar_screen.dart
+│   │       │   ├── schedule_detail_screen.dart
+│   │       │   └── widgets/
+│   │       │       ├── calendar_widget.dart
+│   │       │       ├── schedule_list_item.dart
+│   │       │       └── filter_chips.dart
+│   │       │
+│   │       ├── calculator/
+│   │       │   ├── calculator_screen.dart
+│   │       │   ├── result_screen.dart
+│   │       │   ├── history_screen.dart
+│   │       │   └── widgets/
+│   │       │       ├── input_form_section.dart
+│   │       │       ├── score_display_card.dart
+│   │       │       └── score_breakdown_chart.dart
+│   │       │
+│   │       ├── search/
+│   │       │   ├── search_screen.dart
+│   │       │   ├── apartment_detail_screen.dart
+│   │       │   ├── compare_screen.dart
+│   │       │   └── widgets/
+│   │       │       ├── search_filter_bottom_sheet.dart
+│   │       │       ├── apartment_list_item.dart
+│   │       │       ├── apartment_info_section.dart
+│   │       │       └── compare_chart.dart
+│   │       │
+│   │       └── main_navigation/
+│   │           ├── main_navigation_screen.dart  # BottomNavigationBar
+│   │           └── widgets/
+│   │               └── custom_nav_bar.dart
+│   │
+│   └── services/                       # 비즈니스 서비스
+│       ├── notification/
+│       │   ├── local_notification_service.dart
+│       │   └── notification_permission_service.dart
+│       │
+│       ├── analytics/
+│       │   └── analytics_service.dart
+│       │
+│       └── calculator/
+│           └── score_calculator_service.dart   # 가점 계산 로직
+│
+├── test/                               # 테스트 파일
+│   ├── unit/
+│   │   ├── services/
+│   │   │   └── score_calculator_test.dart
+│   │   └── usecases/
+│   │       └── calculate_score_test.dart
+│   │
+│   ├── widget/
+│   │   └── calculator_screen_test.dart
+│   │
+│   └── integration/
+│       └── app_test.dart
+│
+├── assets/                             # 정적 리소스
+│   ├── images/
+│   │   ├── logo.png
+│   │   ├── empty_state.svg
+│   │   └── onboarding/
+│   │       ├── onboarding_1.png
+│   │       └── onboarding_2.png
+│   │
+│   ├── icons/
+│   │   └── app_icon.png
+│   │
+│   └── fonts/
+│       └── Pretendard/
+│           ├── Pretendard-Bold.otf
+│           └── Pretendard-Regular.otf
+│
+├── ios/                                # iOS 네이티브 설정
+│   ├── Runner/
+│   │   ├── Info.plist                 # 권한 설정
+│   │   ├── AppDelegate.swift
+│   │   └── GoogleService-Info.plist   # ⚠️ Git 제외!
+│   │
+│   ├── Podfile
+│   └── Runner.xcodeproj/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml                     # GitHub Actions CI/CD
+│
+├── .env                                # ⚠️ Git 제외! API 키 저장
+├── .env.example                        # 환경변수 템플릿
+├── .gitignore
+├── pubspec.yaml                        # 패키지 의존성
+├── pubspec.lock
+├── analysis_options.yaml               # Lint 규칙
+├── README.md
+└── CHANGELOG.md
+
+
+# ========================================
+# 실제 개발 시 생성되는 자동 생성 파일들
+# (Git에 커밋하지 않음)
+# ========================================
+
+lib/
+├── data/
+│   ├── models/
+│   │   └── **/*.g.dart                # JSON Serialization
+│   │   └── **/*.freezed.dart          # Freezed 불변 클래스
+│   │
+│   └── datasources/
+│       ├── local/database/
+│       │   └── app_database.g.dart    # Drift 생성 파일
+│       │
+│       └── remote/api/
+│           └── **/*.g.dart            # Retrofit 생성 파일
+│
+└── core/
+    └── config/
+        └── firebase_options.dart      # FlutterFire CLI 생성
+
+
+# ========================================
+# 파일 수 추정 (MVP 완성 시)
+# ========================================
+
+총 파일 수: 약 80-100개 (자동 생성 파일 제외)
+- lib/: 60-70개
+- test/: 10-15개
+- assets/: 5-10개
+- 설정 파일: 10개
+
+
+# ========================================
+# Sprint별 구현 파일 우선순위
+# ========================================
+
+Sprint 1 (환경 설정):
+├── main.dart
+├── app.dart
+├── core/constants/
+├── core/config/
+├── core/utils/logger.dart
+└── data/datasources/remote/api/public_data_api.dart
+
+Sprint 2 (캘린더):
+├── data/models/schedule/
+├── data/datasources/local/database/
+├── data/repositories/schedule_repository_impl.dart
+├── presentation/screens/calendar/
+└── services/notification/
+
+Sprint 3 (계산기 + 검색):
+├── data/models/apartment/
+├── data/models/subscription/
+├── domain/usecases/subscription/
+├── presentation/screens/calculator/
+├── presentation/screens/search/
+└── services/calculator/
+
+Sprint 4 (비교 + 최종):
+├── presentation/screens/search/compare_screen.dart
+├── presentation/screens/search/widgets/compare_chart.dart
+└── test/ (전체)
