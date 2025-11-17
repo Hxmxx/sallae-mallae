@@ -1,0 +1,121 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function isValidEmail() {
+      return request.auth.token.email != null && 
+             request.auth.token.email.matches('.*@.*\\..*');
+    }
+    
+    // ============================================
+    // 사용자 프로필 (users/{userId})
+    // ============================================
+    match /users/{userId} {
+      // 읽기: 본인만 읽기 가능
+      allow read: if isOwner(userId);
+      
+      // 생성: 본인만 생성 가능, userId는 인증된 사용자 ID와 일치해야 함
+      allow create: if isOwner(userId) && 
+                       request.resource.data.keys().hasAll(['email', 'createdAt']) &&
+                       request.resource.data.email == request.auth.token.email;
+      
+      // 업데이트: 본인만 업데이트 가능, email은 변경 불가
+      allow update: if isOwner(userId) && 
+                       !request.resource.data.diff(resource.data).affectedKeys().hasAny(['email', 'createdAt']);
+      
+      // 삭제: 본인만 삭제 가능
+      allow delete: if isOwner(userId);
+    }
+    
+    // ============================================
+    // 즐겨찾기 (favorites/{userId}/items/{favoriteId})
+    // ============================================
+    match /favorites/{userId}/items/{favoriteId} {
+      // 읽기: 본인만 읽기 가능
+      allow read: if isOwner(userId);
+      
+      // 생성: 본인만 생성 가능
+      allow create: if isOwner(userId) && 
+                       request.resource.data.keys().hasAll(['apartmentId', 'apartmentName', 'createdAt']);
+      
+      // 업데이트: 본인만 업데이트 가능
+      allow update: if isOwner(userId);
+      
+      // 삭제: 본인만 삭제 가능
+      allow delete: if isOwner(userId);
+    }
+    
+    // ============================================
+    // 가점 계산 기록 (scores/{userId}/history/{scoreId})
+    // ============================================
+    match /scores/{userId}/history/{scoreId} {
+      // 읽기: 본인만 읽기 가능
+      allow read: if isOwner(userId);
+      
+      // 생성: 본인만 생성 가능
+      allow create: if isOwner(userId) && 
+                       request.resource.data.keys().hasAll(['apartmentId', 'score', 'calculatedAt']);
+      
+      // 업데이트: 생성 후 수정 불가 (불변 데이터)
+      allow update: if false;
+      
+      // 삭제: 본인만 삭제 가능
+      allow delete: if isOwner(userId);
+    }
+    
+    // ============================================
+    // 공개 데이터 (public/{document=**})
+    // ============================================
+    match /public/{document=**} {
+      // 읽기: 모든 인증된 사용자 가능
+      allow read: if isAuthenticated();
+      
+      // 쓰기: 관리자만 가능 (추후 관리자 역할 추가 시 수정)
+      allow write: if false;
+    }
+    
+    // ============================================
+    // 청약 일정 캐시 (cache/schedules/{scheduleId})
+    // ============================================
+    match /cache/schedules/{scheduleId} {
+      // 읽기: 모든 인증된 사용자 가능
+      allow read: if isAuthenticated();
+      
+      // 쓰기: 서버/관리자만 가능 (클라이언트에서는 읽기만)
+      allow write: if false;
+    }
+    
+    // ============================================
+    // FCM 토큰 (fcm_tokens/{userId})
+    // ============================================
+    match /fcm_tokens/{userId} {
+      // 읽기: 본인만 읽기 가능
+      allow read: if isOwner(userId);
+      
+      // 생성/업데이트: 본인만 가능, 토큰 필수
+      allow create, update: if isOwner(userId) && 
+                               request.resource.data.keys().hasAll(['token', 'updatedAt']);
+      
+      // 삭제: 본인만 삭제 가능
+      allow delete: if isOwner(userId);
+    }
+    
+    // ============================================
+    // 기본 규칙: 다른 모든 경로는 거부
+    // ============================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

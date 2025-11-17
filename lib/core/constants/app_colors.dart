@@ -4,22 +4,22 @@ class AppColors {
   AppColors._();
   
   // Primary Colors
-  static const Color primary = Color(0xFF0066FF);
+  static const Color primary = Color(0xFF6C757D);
   static const Color secondary = Color(0xFF00C896);
   
   // Background Colors
-  static const Color background = Color(0xFFF8F9FA);
+  static const Color background = Color(0xF8F9FA);
   static const Color surface = Color(0xFFFFFFFF);
   
   // Text Colors
-  static const Color textPrimary = Color(0xFF212529);
-  static const Color textSecondary = Color(0xFF6C757D);
+  static const Color textDefault = Color(0x212529);
+  static const Color textDisabled = Color(0x888888);
   
   // Accent Colors
-  static const Color accent = Color(0xFFFF6B6B);
+  static const Color accent = Color(0xFF6B6B6B);
   static const Color success = Color(0xFF51CF66);
   static const Color warning = Color(0xFFFFD43B);
-  static const Color error = Color(0xFFFF6B6B);
+  static const Color error = Color(0xFFF44336);
   
   // Grayscale
   static const Color gray50 = Color(0xFFF8F9FA);

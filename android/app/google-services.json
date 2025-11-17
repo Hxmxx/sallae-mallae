@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "371874506197",
+    "project_id": "sallae-mallae",
+    "storage_bucket": "sallae-mallae.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:371874506197:android:bf3e7ab24f3bbbee74c95c",
+        "android_client_info": {
+          "package_name": "com.example.sallae_mallae"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDrjQLgybsym25j7LepVeDxMwwJy7aev6E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

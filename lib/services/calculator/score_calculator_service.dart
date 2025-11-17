@@ -19,7 +19,7 @@ class ScoreCalculatorService {
     
     final totalScore = homelessScore + dependentsScore + savingsScore;
     
-    logger.i('계산 결과: 무주택=${homelessScore}점, 부양가족=${dependentsScore}점, 통장=${savingsScore}점, 총점=$totalScore점');
+    logger.i('계산 결과: 무주택=$homelessScore점, 부양가족=$dependentsScore점, 통장=$savingsScore점, 총점=$totalScore점');
     
     return totalScore;
   }

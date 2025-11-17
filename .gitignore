@@ -52,3 +52,8 @@ app.*.map.json
 *.g.dart
 *.gr.dart
 *.mocks.dart
+
+# iOS Pods
+ios/Pods/
+ios/Runner/GoogleService-Info.plist
+ios/Runner/Info.plist
